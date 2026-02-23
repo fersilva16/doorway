@@ -1,7 +1,7 @@
 import { Context } from 'hono';
 import { html } from 'hono/html';
 
-export const openPage = (c: Context, url: string) =>
+export const openPage = (c: Context, url: string, { autoClose = true } = {}) =>
 	c.html(
 		html`<!doctype html>
 			<html lang="en">
@@ -66,7 +66,7 @@ export const openPage = (c: Context, url: string) =>
 					</div>
 					<script>
 						location.href = document.getElementById('open').href;
-						setTimeout(() => window.close(), 500);
+						${autoClose ? html`setTimeout(() => window.close(), 500);` : ''}
 					</script>
 				</body>
 			</html>`

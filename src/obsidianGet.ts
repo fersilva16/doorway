@@ -11,5 +11,6 @@ export const obsidianGet = async (c: Context) => {
 		target.searchParams.set('file', file);
 	}
 
-	return openPage(c, target.toString());
+	const autoClose = c.req.query('close') !== '0';
+	return openPage(c, target.toString(), { autoClose });
 };
