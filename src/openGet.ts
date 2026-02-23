@@ -21,5 +21,6 @@ export const openGet = async (c: Context) => {
 		return c.text(`Scheme not allowed: ${parsed.protocol}`, 403);
 	}
 
-	return openPage(c, url);
+	const autoClose = c.req.query('close') !== '0';
+	return openPage(c, url, { autoClose });
 };
